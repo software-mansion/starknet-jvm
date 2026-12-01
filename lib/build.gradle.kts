@@ -25,7 +25,7 @@ plugins {
 val dokkaHtmlJava by tasks.register("dokkaHtmlJava", DokkaTask::class) {
     dokkaSourceSets.create("dokkaHtmlJava") {
         dependencies {
-            plugins("org.jetbrains.dokka:kotlin-as-java-plugin:1.8.20")
+            plugins("org.jetbrains.dokka:kotlin-as-java-plugin:${libs.versions.dokka.get()}")
         }
     }
 }
@@ -225,29 +225,28 @@ dependencies {
     implementation(platform("org.jetbrains.kotlin:kotlin-bom"))
 
     // Use the Kotlin JDK 8 standard library.
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.0.0")
+    implementation(libs.kotlin.stdlib.jdk8)
 
     // Use the Kotlin reflection library.
     implementation(kotlin("reflect"))
 
     // Use the JUnit test library.
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.0")
-    testImplementation("org.junit.jupiter:junit-jupiter-engine:5.10.0")
+    testImplementation(libs.junit.jupiter.params)
+    testImplementation(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 
     // https://mvnrepository.com/artifact/org.mockito.kotlin/mockito-kotlin
-    testImplementation("org.mockito.kotlin:mockito-kotlin:4.1.0")   // Highest version that works with Gradle 7.6.2
+    testImplementation(libs.mockito.kotlin)
 
     // Crypto provider
     // https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk18on
-    implementation("org.bouncycastle:bcprov-jdk18on:1.78.1")
+    implementation(libs.bcprov.jdk18on)
 
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation(libs.okhttp)
 
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.1")
+    implementation(libs.kotlinx.serialization.json)
 
-    implementation("org.apache.commons:commons-math3:3.6.1")
-
-    implementation("com.github.zafarkhaja:java-semver:0.10.2")
+    implementation(libs.java.semver)
 }
 
 java {

@@ -3,9 +3,10 @@ plugins {
 }
 
 dependencies {
-    implementation("com.swmansion.starknet:starknet:0.14.0")
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.0")
-    testImplementation("org.junit.jupiter:junit-jupiter-engine:5.10.0")
+    implementation(libs.starknet)
+    testImplementation(libs.junit.jupiter.params)
+    testImplementation(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 tasks.test{
