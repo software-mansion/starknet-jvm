@@ -6,7 +6,7 @@ readonly V2_6_CONTRACT_PATH="contracts_v2_6"
 
 readonly V1_SCARB_VERSION="0.4.0"
 readonly V2_SCARB_VERSION="0.7.0"
-readonly V2_6_SCARB_VERSION="2.6.0"
+readonly V2_6_SCARB_VERSION="2.22.0"
 
 echo "Installing scarb..."
 asdf plugin add scarb || true
