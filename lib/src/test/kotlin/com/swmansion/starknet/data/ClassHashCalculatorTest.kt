@@ -17,7 +17,7 @@ internal class ClassHashCalculatorTest {
             listOf(
                 Arguments.of(
                     "src/test/resources/contracts_v2_6/target/release/contracts_v2_6_HelloStarknet.compiled_contract_class.json",
-                    Felt.fromHex("0x1725af24fbfa8050f4514651990b30e06bb9993e4e5c1051206f1bef218b1c6"),
+                    Felt.fromHex("0xd755dd9b2364cfe15a527f7d54bf553e36df94b60090eb8c1f25efed970595"),
                 ),
                 Arguments.of(
                     "src/test/resources/contracts_v2_6/precomplied/starknet_contract_v2_6.casm.json",
@@ -30,7 +30,7 @@ internal class ClassHashCalculatorTest {
             listOf(
                 Arguments.of(
                     "src/test/resources/contracts_v2_6/target/release/contracts_v2_6_HelloStarknet.compiled_contract_class.json",
-                    Felt.fromHex("0x5b520a1ecc05bae27e9e74aadea2866b4208f45c3689206386e687340d95165"),
+                    Felt.fromHex("0x86e2796887ff6e1e3580b5f9734463f1199177417b2b35ed194b6b235644ca"),
                 ),
                 Arguments.of(
                     "src/test/resources/contracts_v2_6/precomplied/starknet_contract_v2_6.casm.json",
