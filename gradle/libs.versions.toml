@@ -21,7 +21,7 @@ androidx-core-ktx = "1.19.1"
 androidx-appcompat = "1.8.0"
 androidx-constraintlayout = "2.2.2"
 material = "1.14.0"
-starknet = "0.18.0"
+starknet = "0.19.0"
 
 [libraries]
 kotlin-stdlib-jdk8 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlin" }
