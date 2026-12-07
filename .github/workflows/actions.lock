@@ -4,94 +4,103 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/build-and-publish-docs.yml':
-        - 'actions/checkout@v3.7.0'
-        - 'actions/setup-java@v3.14.2'
-        - 'gradle/gradle-build-action@v2.12.0'
-        - 'jamesives/github-pages-deploy-action@v4.4.1'
-        - 'jwlawson/actions-setup-cmake@v2.0.2'
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v6.3.0'
+        - 'gradle/gradle-build-action@v3.5.0'
+        - 'jamesives/github-pages-deploy-action@v4.9.0'
+        - 'jwlawson/actions-setup-cmake@v2.2.0'
     '.github/workflows/build-and-publish.yml':
-        - 'actions/checkout@v3.7.0'
-        - 'actions/download-artifact@v4.3.0'
-        - 'actions/setup-java@v3.14.2'
-        - 'actions/upload-artifact@v4.6.2'
-        - 'docker/build-push-action@v3.3.1'
-        - 'docker/setup-buildx-action@v2.10.0'
-        - 'docker/setup-qemu-action@v2.2.0'
-        - 'gradle/gradle-build-action@v2.12.0'
-        - 'jwlawson/actions-setup-cmake@v2.0.2'
+        - 'actions/checkout@v7.0.1'
+        - 'actions/download-artifact@v8.0.2'
+        - 'actions/setup-java@v6.3.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'docker/build-push-action@v7.4.0'
+        - 'docker/setup-buildx-action@v4.4.1'
+        - 'docker/setup-qemu-action@v4.4.0'
+        - 'gradle/gradle-build-action@v3.5.0'
+        - 'jwlawson/actions-setup-cmake@v2.2.0'
     '.github/workflows/checks.yml':
-        - 'actions/checkout@v3.7.0'
-        - 'actions/setup-java@v3.14.2'
-        - 'codecov/codecov-action@v3.1.1'
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v6.3.0'
+        - 'codecov/codecov-action@v7.1.1'
         - 'crate-ci/typos@v1.53.0'
-        - 'gradle/gradle-build-action@v2.12.0'
-        - 'jwlawson/actions-setup-cmake@v2.0.2'
+        - 'gradle/gradle-build-action@v3.5.0'
+        - 'jwlawson/actions-setup-cmake@v2.2.0'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/weekly-build.yml': []
 dependencies:
-    'actions/checkout@v3.7.0':
-        ref: 'v3.7.0'
-        commit: 'sha1-a37ce9120846195fa4ece8f58b268e6043cb2f26'
-        owner_id: 44036562
-        repo_id: 197814629
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/download-artifact@v4.3.0':
-        ref: 'v4.3.0'
-        commit: 'sha1-d3f86a106a0bac45b974a628896c90dbdf5c8093'
+    'actions/download-artifact@v8.0.2':
+        ref: 'v8.0.2'
+        commit: 'sha1-9000827ccba6bdab643e8b6fd33ac0654aef8333'
         owner_id: 44036562
         repo_id: 192626254
-    'actions/setup-java@v3.14.2':
-        ref: 'v3.14.2'
-        commit: 'sha1-e9fbacdec3bb3b6036605a3e6f7995d66773a8c6'
+    'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd':
+        ref: 'v8.0.0'
+        commit: 'sha1-ed597411d8f924073f98dfc5c65a23a2325f34cd'
+        owner_id: 44036562
+        repo_id: 205262760
+    'actions/setup-java@v6.3.0':
+        ref: 'v6.3.0'
+        commit: 'sha1-d1374f8ac74474200d16ef8ecee22c7ae7a51880'
         owner_id: 44036562
         repo_id: 196057608
-    'actions/upload-artifact@v4.6.2':
-        ref: 'v4.6.2'
-        commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
+    'actions/upload-artifact@v7.0.2':
+        ref: 'v7.0.2'
+        commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'codecov/codecov-action@v3.1.1':
-        ref: 'v3.1.1'
-        commit: 'sha1-d9f34f8cd5cb3b3eb79b3e4b5dae3a16df499a70'
+    'codecov/codecov-action@v7.1.1':
+        ref: 'v7.1.1'
+        commit: 'sha1-303a32d7a59b442fa8d48b6a1cc6825c09c847a5'
         owner_id: 8226205
         repo_id: 200299178
+        uses:
+            - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
     'crate-ci/typos@v1.53.0':
         ref: 'v1.53.0'
         commit: 'sha1-530a344fe896d73d3051f14d9985d10463c95fba'
         owner_id: 36412122
         repo_id: 181782286
-    'docker/build-push-action@v3.3.1':
-        ref: 'v3.3.1'
-        commit: 'sha1-1104d471370f9806843c095c1db02b5a90c5f8b6'
+    'docker/build-push-action@v7.4.0':
+        ref: 'v7.4.0'
+        commit: 'sha1-c3c9e263c25d99ce0380d002d59b67737d91b0dc'
         owner_id: 5429470
         repo_id: 241092383
-    'docker/setup-buildx-action@v2.10.0':
-        ref: 'v2.10.0'
-        commit: 'sha1-885d1462b80bc1c1c7f0b00334ad271f09369c55'
+    'docker/setup-buildx-action@v4.4.1':
+        ref: 'v4.4.1'
+        commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'docker/setup-qemu-action@v2.2.0':
-        ref: 'v2.2.0'
-        commit: 'sha1-2b82ce82d56a2a04d2637cd93a637ae1b359c0a7'
+    'docker/setup-qemu-action@v4.4.0':
+        ref: 'v4.4.0'
+        commit: 'sha1-99012661954931238ded8c8b007157a8430204e1'
         owner_id: 5429470
         repo_id: 288487894
-    'gradle/gradle-build-action@v2.12.0':
-        ref: 'v2.12.0'
-        commit: 'sha1-a8f75513eafdebd8141bd1cd4e30fcd194af8dfa'
+    'gradle/actions@v3.5.0':
+        ref: 'v3.5.0'
+        commit: 'sha1-d9c87d481d55275bb5441eef3fe0e46805f9ef70'
+        owner_id: 124156
+        repo_id: 743626948
+    'gradle/gradle-build-action@v3.5.0':
+        ref: 'v3.5.0'
+        commit: 'sha1-ac2d340dc04d9e1113182899e983b5400c17cda1'
         owner_id: 124156
         repo_id: 209881172
-    'jamesives/github-pages-deploy-action@v4.4.1':
-        ref: 'v4.4.1'
-        commit: 'sha1-ba1486788b0490a235422264426c45848eac35c6'
+        uses:
+            - 'gradle/actions@v3.5.0'
+    'jamesives/github-pages-deploy-action@v4.9.0':
+        ref: 'v4.9.0'
+        commit: 'sha1-fa24774553152dd7873cd16ebd8d959b010c5445'
         owner_id: 10888441
         repo_id: 173468816
-    'jwlawson/actions-setup-cmake@v2.0.2':
-        ref: 'v2.0.2'
-        commit: 'sha1-802fa1a2c4e212495c05bf94dba2704a92a472be'
+    'jwlawson/actions-setup-cmake@v2.2.0':
+        ref: 'v2.2.0'
+        commit: 'sha1-0d6a7d60b009d01c9e7523be22153ff8f19460d3'
         owner_id: 1849778
         repo_id: 233434320
