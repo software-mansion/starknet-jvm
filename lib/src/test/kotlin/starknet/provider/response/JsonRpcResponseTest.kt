@@ -22,7 +22,7 @@ class JsonRpcResponseTest {
             {
                 "id": 0,
                 "jsonrpc": "2.0",
-                "uknown_key": "value",
+                "unknown_key": "value",
                 "result": {
                     "unknown_primitive": "value",
                     "l1_gas_consumed": "0x1234",

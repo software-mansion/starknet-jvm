@@ -47,9 +47,9 @@ class DevnetClient(
 
     val provider: Provider by lazy { JsonRpcProvider(rpcUrl) }
 
-    private enum class TransactionVerificiationMode { RECEIPT, STATUS, DISABLED }
+    private enum class TransactionVerificationMode { RECEIPT, STATUS, DISABLED }
 
-    private val transactionVerificiationMode = TransactionVerificiationMode.STATUS
+    private val transactionVerificationMode = TransactionVerificationMode.STATUS
 
     private enum class StateArchiveCapacity(
         val value: String,
@@ -496,16 +496,16 @@ class DevnetClient(
     ) {
         // Receipt provides a more detailed error message than status, but is less reliable than getTransactionStatus
         // Use status by default, use receipt for debugging purposes if needed
-        when (transactionVerificiationMode) {
-            TransactionVerificiationMode.RECEIPT -> {
+        when (transactionVerificationMode) {
+            TransactionVerificationMode.RECEIPT -> {
                 requireTransactionReceiptSuccessful(transactionHash, type)
             }
 
-            TransactionVerificiationMode.STATUS -> {
+            TransactionVerificationMode.STATUS -> {
                 requireTransactionStatusSuccessful(transactionHash, type)
             }
 
-            TransactionVerificiationMode.DISABLED -> {}
+            TransactionVerificationMode.DISABLED -> {}
         }
     }
 
