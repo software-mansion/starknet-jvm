@@ -50,8 +50,8 @@ internal class StarknetCurveTest {
             )
 
         // Verified it is a correct signature using cairo-lang package
-        val r = Felt.fromHex("0x674a535c0b84fbabd8df411908842bb56d40e9c21197e95aafe9433e7807b8c")
-        val s = Felt.fromHex("0x5eed1e83d0df6a22f1cd168331ae85a4c3b74022f3065531488ed0aaa5b0b3")
+        val r = Felt.fromHex("0x76a835cfbccd598b9429f6fce09acace91001abcfa68c36022e42dbdb024385")
+        val s = Felt.fromHex("0x198ef0ca145ad0fbd175426788d9a7c84de3764f51bfc0fe0579caca660bfe4")
         assertEquals(
             StarknetCurveSignature(r, s),
             signature,
@@ -65,6 +65,14 @@ internal class StarknetCurveTest {
                 s = signature.s,
             ),
         )
+    }
+
+    @Test
+    fun `signing hash not lower than 2^251 fails`() {
+        val tooBig = Felt(BigInteger.TWO.pow(251))
+        assertThrows(IllegalArgumentException::class.java) {
+            StarknetCurve.sign(PRIVATE_KEY, tooBig)
+        }
     }
 
     @Test

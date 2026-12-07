@@ -5,6 +5,7 @@ import com.swmansion.starknet.extensions.toBytes
 import com.swmansion.starknet.extensions.toFelt
 import org.bouncycastle.crypto.digests.SHA256Digest
 import org.bouncycastle.crypto.signers.HMacDSAKCalculator
+import org.bouncycastle.util.BigIntegers
 import java.math.BigInteger
 
 /**
@@ -41,6 +42,9 @@ internal fun feltToNative(input: Felt): ByteArray = bigintToNative(input.value)
 object StarknetCurve {
     @field:JvmField
     val CURVE_ORDER: BigInteger = BigInteger("800000000000010FFFFFFFFFFFFFFFFB781126DCAE7B2321E66A241ADC64D2F", 16)
+
+    // Hashes from 2^251 up cannot be signed: https://github.com/starkware-libs/cairo-lang/blob/66355d7d99f1962ff9ccba8d0dbacbce3bd79bf8/src/starkware/crypto/signature/signature.py#L138-L141
+    private val MAX_SIGNABLE_HASH: BigInteger = BigInteger.ONE.shiftLeft(251)
 
     init {
         NativeLoader.load("crypto_jni")
@@ -135,6 +139,21 @@ object StarknetCurve {
     }
 
     /**
+     * Create an RFC 6979 generator of k for signing a hash.
+     *
+     * Reference: https://datatracker.ietf.org/doc/html/rfc6979#section-2.3.2
+     */
+    private fun createKCalculator(
+        privateKey: Felt,
+        hash: Felt,
+    ): HMacDSAKCalculator {
+        val kInput = BigIntegers.asUnsignedByteArray(32, hash.value.shiftLeft(4))
+        return HMacDSAKCalculator(SHA256Digest()).apply {
+            init(CURVE_ORDER, privateKey.value, kInput)
+        }
+    }
+
+    /**
      * Sign a provided hash.
      *
      * @param privateKey a private key used to generate a signature
@@ -145,10 +164,9 @@ object StarknetCurve {
         privateKey: Felt,
         hash: Felt,
     ): StarknetCurveSignature {
-        val cal =
-            HMacDSAKCalculator(SHA256Digest()).apply {
-                init(CURVE_ORDER, privateKey.value, hash.value.toBytes())
-            }
+        require(hash.value < MAX_SIGNABLE_HASH) { "Hash must be lower than 2^251." }
+
+        val cal = createKCalculator(privateKey, hash)
 
         // Generated K might not be suitable for signing. Probability of it is very low.
         // https://github.com/starkware-libs/cairo-lang/blob/167b28bcd940fd25ea3816204fa882a0b0a49603/src/starkware/crypto/starkware/crypto/signature/signature.py#L141
