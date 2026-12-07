@@ -536,7 +536,7 @@ class AccountTest {
                 nonce = invokeTx.nonce,
                 chainId = chainId,
             )
-        val invokeTxWihtoutSignature2 =
+        val invokeTxWithoutSignature2 =
             InvokeTransactionV3(
                 senderAddress = invokeTx2.senderAddress,
                 calldata = invokeTx2.calldata,
@@ -549,7 +549,7 @@ class AccountTest {
         val simulationResult2 =
             provider
                 .simulateTransactions(
-                    transactions = listOf(invokeTxWithoutSignature, invokeTxWihtoutSignature2),
+                    transactions = listOf(invokeTxWithoutSignature, invokeTxWithoutSignature2),
                     blockTag = BlockTag.LATEST,
                     simulationFlags = simulationFlags2,
                 ).send()
