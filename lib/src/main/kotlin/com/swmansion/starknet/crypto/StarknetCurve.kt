@@ -141,7 +141,10 @@ object StarknetCurve {
     /**
      * Create an RFC 6979 generator of k for signing a hash.
      *
-     * Reference: https://datatracker.ietf.org/doc/html/rfc6979#section-2.3.2
+     * Matches cairo-lang implementation:
+     * https://github.com/starkware-libs/cairo-lang/blob/66355d7d99f1962ff9ccba8d0dbacbce3bd79bf8/src/starkware/crypto/signature/signature.py#L117-L134
+     *
+     * RFC reference: https://datatracker.ietf.org/doc/html/rfc6979#section-3.2
      */
     private fun createKCalculator(
         privateKey: Felt,
