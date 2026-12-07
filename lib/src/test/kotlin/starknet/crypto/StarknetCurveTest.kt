@@ -6,12 +6,69 @@ import com.swmansion.starknet.data.types.Felt
 import com.swmansion.starknet.extensions.toFelt
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.MethodSource
 import java.math.BigInteger
 
 val PRIVATE_KEY = Felt.fromHex("0x4070e7abfa479cf8a30d38895e93800a88862c4a65aa00e2b11495998818046")
 val PUBLIC_KEY = Felt.fromHex("0x7697f8f9a4c3e2b1efd882294462fda2ca9c439d02a3a04cf0a0cdb627f11ee")
 
 internal class StarknetCurveTest {
+    companion object {
+        // Test vectors and private key reference: https://github.com/starkware-libs/starkex-resources/blob/844ac3dcb1f735451457f7eecc6e37cd96d1cb2d/crypto/starkware/crypto/signature/rfc6979_signature_test_vector.json#L1
+        private val RFC6979_PRIVATE_KEY = Felt.fromHex("0x3c1e9550e66958296d11b60f8e8e7a7ad990d07fa65d5f7652c4a6c87d4e3cc")
+
+        @JvmStatic
+        private fun getRfc6979TestVectors(): List<Triple<String, String, String>> =
+            listOf(
+                Triple(
+                    "0x1",
+                    "3162358736122783857144396205516927012128897537504463716197279730251407200037",
+                    "1447067116407676619871126378936374427636662490882969509559888874644844560850",
+                ),
+                Triple(
+                    "0x11",
+                    "2282960348362869237018441985726545922711140064809058182483721438101695251648",
+                    "2905868291002627709651322791912000820756370440695830310841564989426104902684",
+                ),
+                Triple(
+                    "0x223",
+                    "2851492577225522862152785068304516872062840835882746625971400995051610132955",
+                    "2227464623243182122770469099770977514100002325017609907274766387592987135410",
+                ),
+                Triple(
+                    "0x9999",
+                    "3551214266795401081823453828727326248401688527835302880992409448142527576296",
+                    "2580950807716503852408066180369610390914312729170066679103651110985466032285",
+                ),
+                Triple(
+                    "0x387e76d1667c4454bfb835144120583af836f8e32a516765497d23eabe16b3f",
+                    "3518448914047769356425227827389998721396724764083236823647519654917215164512",
+                    "3042321032945513635364267149196358883053166552342928199041742035443537684462",
+                ),
+                Triple(
+                    "0x3a7e76d1697c4455bfb835144120283af236f8e32a516765497d23eabe16b2",
+                    "2261926635950780594216378185339927576862772034098248230433352748057295357217",
+                    "2708700003762962638306717009307430364534544393269844487939098184375356178572",
+                ),
+                Triple(
+                    "0xfa5f0cd1ebff93c9e6474379a213ba111f9e42f2f1cb361b0327e0737203",
+                    "3016953906936760149710218073693613509330129567629289734816320774638425763370",
+                    "306146275372136078470081798635201810092238376869367156373203048583896337506",
+                ),
+                Triple(
+                    "0x4c1e9550e66958296d11b60f8e8e7f7ae99dd0cfa6bd5fa652c1a6c87d4e2cc",
+                    "3562728603055564208884290243634917206833465920158600288670177317979301056463",
+                    "1958799632261808501999574190111106370256896588537275453140683641951899459876",
+                ),
+                Triple(
+                    "0x6362b40c218fb4c8a8bd42ca482145e8513b78e00faa0de76a98ba14fc37ae8",
+                    "3485557127492692423490706790022678621438670833185864153640824729109010175518",
+                    "897592218067946175671768586886915961592526001156186496738437723857225288280",
+                ),
+            )
+    }
+
     @Test
     fun `signing with K`() {
         val hash = Felt.fromHex("0x052fc40e34aee86948cd47e1a0096fa67df8410f81421f314a1eb18102251a82")
@@ -65,6 +122,15 @@ internal class StarknetCurveTest {
                 s = signature.s,
             ),
         )
+    }
+
+    @ParameterizedTest
+    @MethodSource("getRfc6979TestVectors")
+    fun `signing matches rfc6979 test vectors`(case: Triple<String, String, String>) {
+        val (hash, r, s) = case
+        val signature = StarknetCurve.sign(RFC6979_PRIVATE_KEY, Felt.fromHex(hash))
+
+        assertEquals(StarknetCurveSignature(Felt(BigInteger(r)), Felt(BigInteger(s))), signature)
     }
 
     @Test
