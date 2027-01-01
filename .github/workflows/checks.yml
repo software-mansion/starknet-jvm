@@ -109,7 +109,7 @@ jobs:
         run: ./gradlew :lib:koverXmlReport --info
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: lib/build/reports/kover/report.xml
 
